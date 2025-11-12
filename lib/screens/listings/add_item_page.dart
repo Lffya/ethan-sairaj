@@ -22,11 +22,11 @@ class _AddItemPageState extends State<AddItemPage> {
   String _pickupAddress = '';
   int _qualityRating = 5; // Default 5 stars
 
-  String _selectedCategory = 'Music';
+  String _selectedCategory = 'Deluxe Suite';
   bool _isLoading = false;
   String? _imagePreviewUrl;
 
-  final List<String> _categories = ['Music', 'Gym & Sports', 'Hardware Tools'];
+  final List<String> _categories = ['Deluxe Suite', 'Twin Sharing', 'Single Room'];
 
   @override
   void dispose() {
@@ -67,7 +67,7 @@ class _AddItemPageState extends State<AddItemPage> {
     if (_pickupLocation == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please select pickup location on map'),
+          content: Text('Please select room location on map'),
           backgroundColor: Colors.orange,
           behavior: SnackBarBehavior.floating,
         ),
@@ -78,7 +78,7 @@ class _AddItemPageState extends State<AddItemPage> {
     if (_imageUrlController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please provide an image URL'),
+          content: Text('Please provide a room image URL'),
           backgroundColor: Colors.orange,
           behavior: SnackBarBehavior.floating,
         ),
@@ -117,7 +117,7 @@ class _AddItemPageState extends State<AddItemPage> {
               children: [
                 Icon(Icons.check_circle, color: Colors.white),
                 SizedBox(width: 12),
-                Text('Item listed successfully!'),
+                Text('Room listed successfully!'),
               ],
             ),
             backgroundColor: Colors.green,
@@ -146,8 +146,8 @@ class _AddItemPageState extends State<AddItemPage> {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        title: const Text('List Your Item'),
-        backgroundColor: const Color(0xFF1A237E),
+        title: const Text('List Your Room'),
+        backgroundColor: const Color(0xFF00695C),
         foregroundColor: Colors.white,
         elevation: 0,
       ),
@@ -159,7 +159,7 @@ class _AddItemPageState extends State<AddItemPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Item Details',
+                'Room Details',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
@@ -168,7 +168,7 @@ class _AddItemPageState extends State<AddItemPage> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Add details about your item',
+                'Add details about your room',
                 style: TextStyle(fontSize: 14, color: Colors.grey[600]),
               ),
               const SizedBox(height: 28),
@@ -182,7 +182,7 @@ class _AddItemPageState extends State<AddItemPage> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFF1A237E), width: 2),
+                    border: Border.all(color: const Color(0xFF00695C), width: 2),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.05),
@@ -212,7 +212,7 @@ class _AddItemPageState extends State<AddItemPage> {
                       loadingBuilder: (context, child, loadingProgress) {
                         if (loadingProgress == null) return child;
                         return const Center(
-                          child: CircularProgressIndicator(color: Color(0xFF1A237E)),
+                          child: CircularProgressIndicator(color: Color(0xFF00695C)),
                         );
                       },
                     ),
@@ -223,11 +223,11 @@ class _AddItemPageState extends State<AddItemPage> {
               TextFormField(
                 controller: _imageUrlController,
                 decoration: InputDecoration(
-                  labelText: 'Image URL',
-                  hintText: 'https://example.com/image.jpg',
-                  prefixIcon: const Icon(Icons.image_outlined, color: Color(0xFF1A237E)),
+                  labelText: 'Room Image URL',
+                  hintText: 'https://example.com/room-photo.jpg',
+                  prefixIcon: const Icon(Icons.photo_camera_outlined, color: Color(0xFF00695C)),
                   suffixIcon: IconButton(
-                    icon: const Icon(Icons.preview, color: Color(0xFF1A237E)),
+                    icon: const Icon(Icons.preview, color: Color(0xFF00695C)),
                     onPressed: _previewImage,
                     tooltip: 'Preview Image',
                   ),
@@ -243,7 +243,7 @@ class _AddItemPageState extends State<AddItemPage> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFF1A237E), width: 2),
+                    borderSide: const BorderSide(color: Color(0xFF00695C), width: 2),
                   ),
                 ),
                 validator: (v) {
@@ -259,9 +259,9 @@ class _AddItemPageState extends State<AddItemPage> {
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: 'Item Name',
-                  hintText: 'e.g., Acoustic Guitar',
-                  prefixIcon: const Icon(Icons.inventory_2_outlined, color: Color(0xFF1A237E)),
+                  labelText: 'Room Name/Number',
+                  hintText: 'e.g., Ocean View Suite 101',
+                  prefixIcon: const Icon(Icons.meeting_room, color: Color(0xFF00695C)),
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -271,10 +271,10 @@ class _AddItemPageState extends State<AddItemPage> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFF1A237E), width: 2),
+                    borderSide: const BorderSide(color: Color(0xFF00695C), width: 2),
                   ),
                 ),
-                validator: (v) => v == null || v.isEmpty ? 'Enter item name' : null,
+                validator: (v) => v == null || v.isEmpty ? 'Enter room name' : null,
               ),
               const SizedBox(height: 16),
 
@@ -283,10 +283,10 @@ class _AddItemPageState extends State<AddItemPage> {
                 maxLines: 4,
                 decoration: InputDecoration(
                   labelText: 'Description',
-                  hintText: 'Describe your item in detail...',
+                  hintText: 'Describe room amenities, size, features...',
                   prefixIcon: const Padding(
                     padding: EdgeInsets.only(bottom: 60),
-                    child: Icon(Icons.description_outlined, color: Color(0xFF1A237E)),
+                    child: Icon(Icons.description_outlined, color: Color(0xFF00695C)),
                   ),
                   filled: true,
                   fillColor: Colors.white,
@@ -297,7 +297,7 @@ class _AddItemPageState extends State<AddItemPage> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFF1A237E), width: 2),
+                    borderSide: const BorderSide(color: Color(0xFF00695C), width: 2),
                   ),
                 ),
                 validator: (v) => v == null || v.isEmpty ? 'Enter description' : null,
@@ -307,8 +307,8 @@ class _AddItemPageState extends State<AddItemPage> {
               DropdownButtonFormField<String>(
                 value: _selectedCategory,
                 decoration: InputDecoration(
-                  labelText: 'Category',
-                  prefixIcon: const Icon(Icons.category_outlined, color: Color(0xFF1A237E)),
+                  labelText: 'Room Type',
+                  prefixIcon: const Icon(Icons.bed, color: Color(0xFF00695C)),
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -318,7 +318,7 @@ class _AddItemPageState extends State<AddItemPage> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFF1A237E), width: 2),
+                    borderSide: const BorderSide(color: Color(0xFF00695C), width: 2),
                   ),
                 ),
                 items: _categories.map((category) {
@@ -332,9 +332,9 @@ class _AddItemPageState extends State<AddItemPage> {
                 controller: _priceController,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: 'Rental Price (per day)',
-                  hintText: '500',
-                  prefixIcon: const Icon(Icons.currency_rupee, color: Color(0xFF1A237E)),
+                  labelText: 'Room Price (per night)',
+                  hintText: '2500',
+                  prefixIcon: const Icon(Icons.currency_rupee, color: Color(0xFF00695C)),
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -344,7 +344,7 @@ class _AddItemPageState extends State<AddItemPage> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFF1A237E), width: 2),
+                    borderSide: const BorderSide(color: Color(0xFF00695C), width: 2),
                   ),
                 ),
                 validator: (v) {
@@ -371,7 +371,7 @@ class _AddItemPageState extends State<AddItemPage> {
                         Icon(Icons.star, color: Colors.amber, size: 20),
                         SizedBox(width: 8),
                         Text(
-                          'Item Quality Rating',
+                          'Room Quality Rating',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -414,18 +414,18 @@ class _AddItemPageState extends State<AddItemPage> {
               ),
               const SizedBox(height: 20),
 
-              // Pickup Location Button
+              // Hotel Location Button
               ElevatedButton.icon(
                 onPressed: _selectPickupLocation,
                 icon: const Icon(Icons.location_on),
                 label: Text(
                   _pickupLocation == null
-                      ? 'Select Pickup Location on Map'
+                      ? 'Select Hotel Location on Map'
                       : 'Location Selected ✓',
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _pickupLocation == null
-                      ? const Color(0xFF1A237E)
+                      ? const Color(0xFF00695C)
                       : Colors.green,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 56),
@@ -454,7 +454,7 @@ class _AddItemPageState extends State<AddItemPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
-                              'Pickup Location:',
+                              'Hotel Location:',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -483,7 +483,7 @@ class _AddItemPageState extends State<AddItemPage> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _addItem,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1A237E),
+                    backgroundColor: const Color(0xFF00695C),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -503,10 +503,10 @@ class _AddItemPageState extends State<AddItemPage> {
                       : const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.add_circle_outline, size: 22),
+                      Icon(Icons.add_business, size: 22),
                       SizedBox(width: 12),
                       Text(
-                        'List Item',
+                        'List Room',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,

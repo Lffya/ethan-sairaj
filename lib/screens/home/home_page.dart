@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../widgets/item_card.dart';
 import '../../routes/app_routes.dart';
-import './chatbot_screen.dart'; // ✅ added import for chatbot
+import './chatbot_screen.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -50,7 +50,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             expandedHeight: MediaQuery.of(context).size.height * 0.4,
             floating: false,
             pinned: true,
-            backgroundColor: const Color(0xFF1A237E),
+            backgroundColor: const Color(0xFF00695C),
             foregroundColor: Colors.white,
             elevation: 0,
             actions: [
@@ -72,9 +72,9 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          Color.lerp(const Color(0xFF1A237E), const Color(0xFF311B92), _fadeAnimation.value)!,
-                          Color.lerp(const Color(0xFF311B92), const Color(0xFF4A148C), _fadeAnimation.value)!,
-                          Color.lerp(const Color(0xFF4A148C), const Color(0xFF6A1B9A), _fadeAnimation.value)!,
+                          Color.lerp(const Color(0xFF00695C), const Color(0xFF00897B), _fadeAnimation.value)!,
+                          Color.lerp(const Color(0xFF00897B), const Color(0xFF26A69A), _fadeAnimation.value)!,
+                          Color.lerp(const Color(0xFF26A69A), const Color(0xFF4DB6AC), _fadeAnimation.value)!,
                         ],
                       ),
                     ),
@@ -151,7 +151,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                       ],
                                     ),
                                     child: const Icon(
-                                      Icons.share_outlined,
+                                      Icons.hotel,
                                       size: 50,
                                       color: Colors.white,
                                     ),
@@ -161,7 +161,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                 FadeTransition(
                                   opacity: _fadeAnimation,
                                   child: const Text(
-                                    'RENT IT',
+                                    'STAY EASY',
                                     style: TextStyle(
                                       fontSize: 48,
                                       fontWeight: FontWeight.w900,
@@ -181,7 +181,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                 FadeTransition(
                                   opacity: _fadeAnimation,
                                   child: const Text(
-                                    'Your Marketplace for Everything',
+                                    'Find Your Perfect Room Today',
                                     style: TextStyle(
                                       fontSize: 16,
                                       color: Colors.white,
@@ -214,7 +214,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
-                        'Categories',
+                        'Room Types',
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w800,
@@ -225,7 +225,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                       TextButton(
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.categories),
                         style: TextButton.styleFrom(
-                          foregroundColor: const Color(0xFF1A237E),
+                          foregroundColor: const Color(0xFF00695C),
                         ),
                         child: const Row(
                           children: [
@@ -252,23 +252,23 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                       children: [
                         _buildCategoryCard(
                           context,
-                          'Music',
-                          Icons.music_note,
-                          const Color(0xFF9C27B0),
+                          'Deluxe Suite',
+                          Icons.king_bed,
+                          const Color(0xFFD32F2F),
                         ),
                         const SizedBox(width: 16),
                         _buildCategoryCard(
                           context,
-                          'Gym & Sports',
-                          Icons.fitness_center,
-                          const Color(0xFFFF9800),
+                          'Twin Sharing',
+                          Icons.airline_seat_individual_suite,
+                          const Color(0xFFF57C00),
                         ),
                         const SizedBox(width: 16),
                         _buildCategoryCard(
                           context,
-                          'Hardware Tools',
-                          Icons.construction,
-                          const Color(0xFF2196F3),
+                          'Single Room',
+                          Icons.single_bed,
+                          const Color(0xFF1976D2),
                         ),
                       ],
                     ),
@@ -287,7 +287,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
-                    'Available Items',
+                    'Available Rooms',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w800,
@@ -309,11 +309,11 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1A237E),
+                          color: const Color(0xFF00695C),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          '$count Items',
+                          '$count Rooms',
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
@@ -342,7 +342,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     child: Padding(
                       padding: EdgeInsets.all(40),
                       child: CircularProgressIndicator(
-                        color: Color(0xFF1A237E),
+                        color: Color(0xFF00695C),
                       ),
                     ),
                   ),
@@ -365,14 +365,14 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(
-                                Icons.inventory_2_outlined,
+                                Icons.hotel_outlined,
                                 size: 64,
                                 color: Colors.grey[400],
                               ),
                             ),
                             const SizedBox(height: 20),
                             Text(
-                              'No items listed yet',
+                              'No rooms available yet',
                               style: TextStyle(
                                 fontSize: 20,
                                 color: Colors.grey[700],
@@ -381,7 +381,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Be the first to list an item!',
+                              'Be the first to list a room!',
                               style: TextStyle(
                                 fontSize: 15,
                                 color: Colors.grey[500],
@@ -391,10 +391,10 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                             ElevatedButton.icon(
                               onPressed: () =>
                                   AppRoutes.navigateToAddItem(context),
-                              icon: const Icon(Icons.add_circle_outline),
-                              label: const Text('List Your First Item'),
+                              icon: const Icon(Icons.add_business),
+                              label: const Text('List Your First Room'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF1A237E),
+                                backgroundColor: const Color(0xFF00695C),
                                 foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 24,
@@ -451,7 +451,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
 
       // 💬 Floating Chatbot Button
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFF1A237E),
+        backgroundColor: const Color(0xFF00695C),
         onPressed: () {
           Navigator.push(
             context,

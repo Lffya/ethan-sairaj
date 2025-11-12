@@ -7,13 +7,17 @@ class CategoriesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categories = [
-      {'name': 'Music', 'icon': Icons.music_note, 'color': Colors.purple, 'desc': 'Instruments, DJ gear'},
-      {'name': 'Gym & Sports', 'icon': Icons.fitness_center, 'color': Colors.orange, 'desc': 'Equipment, gear'},
-      {'name': 'Hardware Tools', 'icon': Icons.construction, 'color': Colors.green, 'desc': 'Drills, saws'},
+      {'name': 'Deluxe Suite', 'icon': Icons.king_bed, 'color': const Color(0xFFD32F2F), 'desc': 'Luxury king-size rooms'},
+      {'name': 'Twin Sharing', 'icon': Icons.airline_seat_individual_suite, 'color': const Color(0xFFF57C00), 'desc': 'Two beds, comfortable'},
+      {'name': 'Single Room', 'icon': Icons.single_bed, 'color': const Color(0xFF1976D2), 'desc': 'Solo occupancy rooms'},
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('All Categories')),
+      appBar: AppBar(
+        title: const Text('All Room Types'),
+        backgroundColor: const Color(0xFF00695C),
+        foregroundColor: Colors.white,
+      ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: categories.length,
